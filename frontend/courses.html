@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses and Enrollments</title>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Students</a> |
+        <a href="courses.html">Courses</a>
+    </nav>
+
+    <h1>Course Management</h1>
+
+    <!-- Add Course -->
+    <section>
+        <h2>Add a Course</h2>
+
+        <form onsubmit="addCourse(event)">
+
+            <label for="courseId">
+                Class ID:
+            </label>
+
+            <input
+                type="text"
+                id="courseId"
+                required
+            >
+
+            <br><br>
+
+            <label for="courseName">
+                Class Name:
+            </label>
+
+            <input
+                type="text"
+                id="courseName"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Add Course
+            </button>
+
+        </form>
+    </section>
+
+
+    <!-- List Courses -->
+    <section>
+
+        <h2>All Courses</h2>
+
+        <button
+            type="button"
+            onclick="listCourses()"
+        >
+            List Courses
+        </button>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>Class ID</th>
+                    <th>Class Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="courseTable">
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- Enroll Student -->
+    <section>
+
+        <h2>Enroll Student in Course</h2>
+
+        <form onsubmit="enrollStudent(event)">
+
+            <label for="studentSelect">
+                Student:
+            </label>
+
+            <select
+                id="studentSelect"
+                required
+            >
+                <option value="">
+                    Select a student
+                </option>
+            </select>
+
+            <br><br>
+
+            <label for="enrollmentCourseSelect">
+                Course:
+            </label>
+
+            <select
+                id="enrollmentCourseSelect"
+                required
+            >
+                <option value="">
+                    Select a course
+                </option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">
+                Enroll
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- List Students in Course -->
+    <section>
+
+        <h2>Students in a Course</h2>
+
+        <label for="studentListCourseSelect">
+            Select Course:
+        </label>
+
+        <select id="studentListCourseSelect">
+
+            <option value="">
+                Select a course
+            </option>
+
+        </select>
+
+        <button
+            type="button"
+            onclick="listStudentsInCourse()"
+        >
+            List Students
+        </button>
+
+        <h3>Enrolled Students</h3>
+
+        <ul id="enrolledStudents">
+        </ul>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
